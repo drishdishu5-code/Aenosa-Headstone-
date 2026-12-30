@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enosa Headstone Company | Custom Granite Memorials - Apia, Samoa</title>
+  <style>
+    :root {
+      --granite: #0f1115;
+      --granite-card: #181b22;
+      --gold: #d4af37;
+      --gold-soft: #f3e5ab;
+      --ivory: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; scroll-behavior: smooth; }
+    body { background: var(--granite); color: var(--ivory); line-height: 1.6; overflow-x: hidden; }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(15, 17, 21, 0.94); border-bottom: 1px solid var(--border);
+      padding: 13px 18px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 800; font-size: 17px; letter-spacing: 0.4px; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .brand span { color: var(--gold); }
+    .nav-btn { background: linear-gradient(135deg, #d4af37, #b48a1e); color: #0f1115; text-decoration: none; padding: 8px 15px; border-radius: 999px; font-weight: 800; font-size: 12px; }
+
+    /* Hero Section */
+    .hero {
+      min-height: 84vh;
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 60%), linear-gradient(180deg, #0b0d10 0%, #161920 100%);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      padding: 95px 18px 50px; border-bottom: 1px solid var(--border);
+    }
+    .samoa-pill {
+      border: 1px solid var(--gold); background: rgba(212, 175, 55, 0.1); color: var(--gold-soft);
+      padding: 6px 16px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: 33px; line-height: 1.2; font-weight: 700; max-width: 720px; margin-bottom: 14px; color: #fff; }
+    .hero h1 span { color: var(--gold); font-style: italic; }
+    .hero p { font-size: 15px; max-width: 560px; color: var(--muted); margin-bottom: 26px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn-gold { background: linear-gradient(135deg, #e5c158, #c59b27); color: #0f1115; padding: 13px 22px; border-radius: 12px; font-weight: 800; text-decoration: none; font-size: 14px; border: none; cursor: pointer; }
+    .btn-outline { background: transparent; color: var(--gold-soft); border: 1px solid var(--gold); padding: 13px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 14px; }
+
+    /* Trust Strip */
+    .trust-strip {
+      max-width: 960px; margin: -28px auto 0; background: var(--granite-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; text-align: center;
+    }
+    .trust-item h3 { color: var(--gold); font-size: 18px; font-weight: 800; }
+    .trust-item p { font-size: 12px; color: var(--muted); }
+
+    /* Sections */
+    .section { max-width: 1040px; margin: 0 auto; padding: 54px 16px; }
+    .sec-head { text-align: center; margin-bottom: 32px; }
+    .sec-head small { color: var(--gold); font-weight: 800; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+    .sec-head h2 { font-family: Georgia, serif; font-size: 28px; margin-top: 6px; color: #fff; }
+    .sec-head p { color: var(--muted); font-size: 14px; max-width: 540px; margin: 8px auto 0; }
+
+    /* Headstone Catalog Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .stone-card { background: var(--granite-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .stone-svg-box {
+      height: 165px; background: radial-gradient(circle, #232732 0%, #111318 100%);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.06);
+    }
+    .tag { display: inline-block; background: rgba(212, 175, 55, 0.14); color: var(--gold); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+    .stone-card h3 { font-family: Georgia, serif; font-size: 20px; margin-bottom: 4px; }
+    .price-row { background: rgba(0,0,0,0.35); border: 1px solid rgba(212, 175, 55, 0.25); padding: 10px 12px; border-radius: 12px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; }
+    .price-wst { font-size: 18px; font-weight: 900; color: var(--gold); }
+    .price-note { font-size: 11px; color: var(--muted); }
+    .specs { list-style: none; margin: 8px 0 16px; font-size: 13px; color: #cbd5e1; }
+    .specs li { margin-bottom: 5px; }
+
+    /* Interactive Live Inscription Previewer */
+    .preview-wrap {
+      background: linear-gradient(135deg, #181b22 0%, #101217 100%);
+      border: 1px solid var(--gold); border-radius: 24px; padding: 26px 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: center;
+    }
+    .granite-slab {
+      background: radial-gradient(circle at 30% 20%, #2b303b, #0c0d10 85%);
+      border: 3px solid #3f4451; border-radius: 90px 90px 12px 12px;
+      padding: 36px 20px 28px; text-align: center; box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+      min-height: 290px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .slab-cross { color: var(--gold); font-size: 26px; margin-bottom: 8px; }
+    .slab-title { font-size: 11px; letter-spacing: 2px; color: var(--gold-soft); text-transform: uppercase; margin-bottom: 6px; }
+    .slab-name { font-family: Georgia, serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .slab-dates { font-size: 13px; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+    .slab-verse { font-family: Georgia, serif; font-style: italic; font-size: 13px; color: #e2e8f0; max-width: 260px; margin: 0 auto; }
+
+    /* Forms & Inputs */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; color: var(--gold-soft); text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.6px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 12px 13px; border-radius: 10px; border: 1px solid #334155;
+      background: #0b0d10; color: #fff; font-size: 14px; outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--gold); }
+
+    /* Payment Cards */
+    .pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .pay-box { background: var(--granite-card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .pay-num { background: #0b0d10; border: 1px dashed var(--gold); padding: 11px 14px; border-radius: 10px; margin: 12px 0; display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--gold-soft); }
+    .copy-btn { background: var(--gold); color: #0f1115; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
+
+    /* Action Buttons */
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-wa { background: #22c55e; color: #fff; border: none; padding: 13px 18px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; flex: 1; }
+    .btn-sms { background: #38bdf8; color: #0f1115; border: none; padding: 13px 18px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; flex: 1; }
+
+    /* Floating Bar */
+    .float-bar { position: fixed; bottom: 16px; right: 16px; display: flex; gap: 8px; z-index: 999; }
+    .float-btn { background: #0f1115; color: var(--gold); border: 1.5px solid var(--gold); padding: 11px 16px; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 13px; box-shadow: 0 8px 25px rgba(0,0,0,0.6); }
+
+    footer { background: #090a0d; border-top: 1px solid var(--border); color: var(--muted); text-align: center; padding: 36px 16px 90px; font-size: 13px; }
+    footer strong { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="brand">✝️ Enosa <span>Headstones</span></div>
+    <a href="#order" class="nav-btn">Order Now</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="samoa-pill">🇼🇸 Lotopa, Apia • Serving All of Samoa</div>
+    <h1>Honoring Your Loved Ones With <span>Timeless Granite</span></h1>
+    <p>From grand Diamond &amp; T-28 granite monuments to custom-cut memorial slabs (starting from 500 WST), crafted with gold-leaf Samoan &amp; English inscriptions.</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn-gold">View Granite Models</a>
+      <a href="#designer" class="btn-outline">Live Engraving Preview</a>
+    </div>
+  </section>
+
+  <!-- Trust Highlights -->
+  <div style="padding: 0 16px;">
+    <div class="trust-strip">
+      <div class="trust-item"><h3>500 – 12,500</h3><p>WST All Family Budgets</p></div>
+      <div class="trust-item"><h3>Custom Cuts</h3><p>Slabs Cut to Any Size</p></div>
+      <div class="trust-item"><h3>M-Tala / Cash</h3><p>Easy Samoa Payments</p></div>
+      <div class="trust-item"><h3>Upolu &amp; Savai‘i</h3><p>Island-Wide Delivery</p></div>
+    </div>
+  </div>
+
+  <!-- Catalog Section -->
+  <section class="section" id="catalog">
+    <div class="sec-head">
+      <small>Ma‘a Faamanatu • Official Price List</small>
+      <h2>Our Granite Headstone Models</h2>
+      <p>Choose from our signature monuments or request a custom-cut granite slab tailored to your family budget.</p>
+    </div>
+
+    <div class="grid">
+      <!-- 1. Diamond -->
+      <div class="stone-card">
+        <div>
+          <div class="stone-svg-box">
+            <svg width="140" height="140" viewBox="0 0 140 150">
+              <rect x="14" y="124" width="112" height="16" rx="3" fill="#334155"/>
+              <polygon points="70,22 115,68 95,124 45,124 25,68" fill="#1e293b" stroke="#d4af37" stroke-width="2.2"/>
+              <text x="70" y="68" fill="#d4af37" font-size="18" text-anchor="middle">✝</text>
+              <line x1="48" y1="86" x2="92" y2="86" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="54" y1="98" x2="86" y2="98" stroke="#64748b" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="tag">👑 Royal Signature</span>
+          <h3>Diamond Monument</h3>
+          <div class="price-row">
+            <span class="price-wst">12,500 WST</span>
+            <span class="price-note">Full Premium Set</span>
+          </div>
+          <ul class="specs">
+            <li>✓ Grand Diamond-Cut Solid Granite</li>
+            <li>✓ Deep Gold-Leaf Samoan/English Text</li>
+            <li>✓ Heavy Base &amp; Full Installation</li>
+          </ul>
+        </div>
+        <a href="#order" onclick="pickDesign('Diamond Monument (12,500 WST)')" class="btn-gold" style="text-align:center;">Select Diamond</a>
+      </div>
+
+      <!-- 2. T-28 -->
+      <div class="stone-card">
+        <div>
+          <div class="stone-svg-box">
+            <svg width="140" height="140" viewBox="0 0 140 150">
+              <rect x="15" y="124" width="110" height="16" rx="3" fill="#334155"/>
+              <path d="M28 124 L28 48 Q70 26 112 48 L112 124 Z" fill="#1e293b" stroke="#d4af37" stroke-width="2.2"/>
+              <text x="70" y="64" fill="#d4af37" font-size="18" text-anchor="middle">✝</text>
+              <line x1="46" y1="82" x2="94" y2="82" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="52" y1="94" x2="88" y2="94" stroke="#64748b" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="tag">⭐ Most Popular</span>
+          <h3>T-28 Headstone</h3>
+          <div class="price-row">
+            <span class="price-wst">7,500 WST</span>
+            <span class="price-note">Base &amp; Engraving</span>
+          </div>
+          <ul class="specs">
+            <li>✓ Classic T-28 Polished Black Granite</li>
+            <li>✓ Custom Scripture &amp; Gold Lettering</li>
+            <li>✓ Matching Heavy Granite Base</li>
+          </ul>
+        </div>
+        <a href="#order" onclick="pickDesign('T-28 Headstone (7,500 WST)')" class="btn-gold" style="text-align:center;">Select T-28</a>
+      </div>
+
+      <!-- 3. Eye Drop -->
+      <div class="stone-card">
+        <div>
+          <div class="stone-svg-box">
+            <svg width="140" height="140" viewBox="0 0 140 150">
+              <rect x="16" y="124" width="108" height="16" rx="3" fill="#334155"/>
+              <path d="M70 24 C108 60, 108 106, 70 124 C32 106, 32 60, 70 24 Z" fill="#1e293b" stroke="#d4af37" stroke-width="2.2"/>
+              <text x="70" y="72" fill="#d4af37" font-size="16" text-anchor="middle">✝</text>
+              <line x1="52" y1="88" x2="88" y2="88" stroke="#94a3b8" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="tag">💧 Elegant Tear Design</span>
+          <h3>Eye Drop Monument</h3>
+          <div class="price-row">
+            <span class="price-wst">7,000 WST</span>
+            <span class="price-note">Includes Wording</span>
+          </div>
+          <ul class="specs">
+            <li>✓ Sculpted Teardrop / Eye-Drop Profile</li>
+            <li>✓ Weather-Proof Gold Inscription</li>
+            <li>✓ Solid Granite Base Included</li>
+          </ul>
+        </div>
+        <a href="#order" onclick="pickDesign('Eye Drop Monument (7,000 WST)')" class="btn-gold" style="text-align:center;">Select Eye Drop</a>
+      </div>
+
+      <!-- 4. Custom Cut Slabs -->
+      <div class="stone-card">
+        <div>
+          <div class="stone-svg-box">
+            <svg width="150" height="140" viewBox="0 0 150 150">
+              <polygon points="20,95 45,45 130,45 105,95" fill="#1e293b" stroke="#d4af37" stroke-width="2.2"/>
+              <text x="75" y="74" fill="#d4af37" font-size="12" text-anchor="middle">CUSTOM SLAB</text>
+              <text x="75" y="118" fill="#94a3b8" font-size="10" text-anchor="middle">Cut to Any Size</text>
+            </svg>
+          </div>
+          <span class="tag">✂️ Custom Cut to Size</span>
+          <h3>Granite Memorial Slabs</h3>
+          <div class="price-row">
+            <span class="price-wst">500 – 2,500 WST</span>
+            <span class="price-note">By Size &amp; Cut</span>
+          </div>
+          <ul class="specs">
+            <li>✓ Full Flat Granite Slab: ~2,500 WST</li>
+            <li>✓ Small / Medium Cut Plaques: 500 – 600+ WST</li>
+            <li>✓ Engraved with Name, Dates &amp; Verse</li>
+          </ul>
+        </div>
+        <a href="#order" onclick="pickDesign('Custom Cut Slab (500 - 2,500 WST)')" class="btn-gold" style="text-align:center;">Order Custom Slab</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Engraving Previewer -->
+  <section class="section" id="designer" style="padding-top:0;">
+    <div class="sec-head">
+      <small>Interactive Tool</small>
+      <h2>Preview Your Inscription Live</h2>
+      <p>Type your loved one’s name and Samoan or English scripture to see how it looks on black granite.</p>
+    </div>
+
+    <div class="preview-wrap">
+      <div class="granite-slab">
+        <div class="slab-cross">✝</div>
+        <div class="slab-title">I Le Manatuaga Alofa Mo</div>
+        <div class="slab-name" id="prevName">Tui Malietoa</div>
+        <div class="slab-dates" id="prevDates">1952 — 2026</div>
+        <div class="slab-verse" id="prevVerse">“Ua ou tau le taua lelei, ua i‘u ia te a‘u le tausinioga.” — 2 Timoteo 4:7</div>
+      </div>
+
+      <div>
+        <div class="field">
+          <label>Loved One's Full Name</label>
+          <input type="text" id="inName" value="Tui Malietoa" oninput="updateSlab()" />
+        </div>
+        <div class="field">
+          <label>Birth &amp; Passing Years</label>
+          <input type="text" id="inDates" value="1952 — 2026" oninput="updateSlab()" />
+        </div>
+        <div class="field">
+          <label>Scripture / Epitaph (Samoan or English)</label>
+          <textarea id="inVerse" rows="3" oninput="updateSlab()">“Ua ou tau le taua lelei, ua i‘u ia te a‘u le tausinioga.” — 2 Timoteo 4:7</textarea>
+        </div>
+        <a href="#order" class="btn-gold" style="display:block;text-align:center;">Send This Inscription to Enosa</a>
+      </div>
+    </div>
+  </section>
+<!-- Custom Cut Slab Calculator & Customizer -->
+<section class="section" id="slab-customizer" style="padding-top:0;">
+  <div class="sec-head">
+    <small>✂️ Cut-to-Size Granite</small>
+    <h2>Customize Your Granite Slab</h2>
+    <p>Select your slab size and lettering to get an instant WST estimate.</p>
+  </div>
+
+  <div class="stone-card">
+    <div class="field">
+      <label>Choose Slab Size &amp; Cut</label>
+      <select id="slabSize" onchange="calcSlabPrice()">
+        <option value="500">Small Memorial Plaque (Cut to Size) — 500 WST</option>
+        <option value="600">Medium Cut Plaque (With Scripture) — 600 WST</option>
+        <option value="1200">Half Grave Slab Cover — 1,200 WST</option>
+        <option value="2500" selected>Full Standard Granite Slab — 2,500 WST</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Lettering Color</label>
+      <select id="slabColor" onchange="calcSlabPrice()">
+        <option value="0">Standard White / Silver Lettering (Included)</option>
+        <option value="150">24K Gold-Leaf Lettering (+150 WST)</option>
+      </select>
+    </div>
+
+    <div class="price-row" style="margin: 14px 0;">
+      <span class="price-note">Estimated Custom Slab Price:</span>
+      <span class="price-wst" id="customSlabTotal">2,500 WST</span>
+    </div>
+
+    <button type="button" class="btn-gold" style="width:100%;" onclick="applyCustomSlab()">
+      Select This Custom Slab for Order ↓
+    </button>
+  </div>
+</section>
+
+  <!-- Payment & Order Section -->
+  <section class="section" id="order" style="padding-top:0;">
+    <div class="sec-head">
+      <small>Lotopa Office • Easy Payments</small>
+      <h2>Request a Quote or Place Order</h2>
+      <p>Visit our showroom opposite Franky Supermarket in Lotopa, Apia, or pay deposit via Mobile Money.</p>
+    </div>
+
+    <div class="pay-grid" style="margin-bottom: 24px;">
+      <div class="pay-box">
+        <span class="tag">🔴 Vodafone M-Tala</span>
+        <h3>Pay Deposit via M-Tala</h3>
+        <div class="pay-num">
+          <span>+685 774 2406</span>
+          <button class="copy-btn" onclick="copyNum()">Copy</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);">Send your deposit and attach your Transaction ID in the form below.</p>
+      </div>
+      <div class="pay-box">
+        <span class="tag">🟠 Digicel MyCash / Overseas</span>
+        <h3>Overseas Aiga Orders</h3>
+        <div class="pay-num">
+          <span>aeenosa09@gmail.com</span>
+          <button class="copy-btn" onclick="copyEmail()">Copy</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);">Ordering from NZ, Australia, or USA? Message us directly on WhatsApp below.</p>
+      </div>
+    </div>
+
+    <div class="stone-card">
+      <h3 style="margin-bottom:14px;">Send Order / Custom Cut Inquiry</h3>
+      <div class="field">
+        <label>Your Full Name</label>
+        <input type="text" id="custName" placeholder="e.g. Sina Tafua" />
+      </div>
+      <div class="field">
+        <label>Selected Granite Model / Slab</label>
+        <select id="designChoice">
+          <option value="T-28 Headstone (7,500 WST)">T-28 Headstone — 7,500 WST</option>
+          <option value="Diamond Monument (12,500 WST)">Diamond Monument — 12,500 WST</option>
+          <option value="Eye Drop Monument (7,000 WST)">Eye Drop Monument — 7,000 WST</option>
+          <option value="Custom Cut Slab (500 - 2,500 WST)">Custom Cut Slab — 500 to 2,500 WST (Specify Size)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Village / Cemetery Location (or Custom Slab Size)</label>
+        <input type="text" id="villageLoc" placeholder="e.g. Vailele / Small 600 WST cut plaque" />
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-wa" onclick="sendInquiry('wa')">📲 Send via WhatsApp</button>
+        <button type="button" class="btn-sms" onclick="sendInquiry('sms')">💬 Send via SMS</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Call -->
+  <div class="float-bar">
+    <a href="tel:+6857648325" class="float-btn">📞 +685 7648325</a>
+  </div>
+
+  <footer>
+    <p><strong>Enosa Headstone Company</strong></p>
+    <p style="margin-top:4px;">Opposite Franky Supermarket, Lotopa, Apia, Samoa</p>
+    <p style="margin-top:6px;">Phone: <strong>+685 774 2406</strong> • Email: <strong>aeenosa09@gmail.com</strong></p>
+    <p style="margin-top:14px;font-size:12px;opacity:0.7;">© 2026 Enosa Headstone Company Samoa. Fa‘afetai tele lava.</p>
+  </footer>
+
+  <script>
+    const PHONE = "6857648325";
+
+    function updateSlab() {
+      document.getElementById('prevName').innerText = document.getElementById('inName').value || 'Your Loved One';
+      document.getElementById('prevDates').innerText = document.getElementById('inDates').value || '1950 — 2026';
+      document.getElementById('prevVerse').innerText = document.getElementById('inVerse').value || '';
+    }
+
+    function pickDesign(val) {
+      document.getElementById('designChoice').value = val;
+    }
+
+    function copyNum() {
+      navigator.clipboard.writeText("+6857742406");
+      alert("Copied +685 774 2406!");
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText("aeenosa09@gmail.com");
+      alert("Copied aeenosa09@gmail.com!");
+    }
+    function calcSlabPrice() {
+      const base = parseInt(document.getElementById('slabSize').value) || 500;
+      const extra = parseInt(document.getElementById('slabColor').value) || 0;
+      document.getElementById('customSlabTotal').innerText = (base + extra).toLocaleString() + " WST";
+    }
+
+    function applyCustomSlab() {
+      const sel = document.getElementById('slabSize');
+      const sizeText = sel.options[sel.selectedIndex].text;
+      const total = document.getElementById('customSlabTotal').innerText;
+      document.getElementById('designChoice').value = "Custom Cut Slab (500 - 2,500 WST)";
+      document.getElementById('villageLoc').value = `${sizeText} | Total: ${total}`;
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendInquiry(mode) {
+      const cname = document.getElementById('custName').value.trim();
+      const design = document.getElementById('designChoice').value;
+      const village = document.getElementById('villageLoc').value.trim();
+      const inscName = document.getElementById('inName').value.trim();
+      const inscVerse = document.getElementById('inVerse').value.trim();
+
+      if (!cname) {
+        alert("Please enter your name first!");
+        return;
+      }
+
+      const msg =
+        "Talofa Enosa Headstones!\n" +
+        "• Client Name: " + cname + "\n" +
+        "• Model: " + design + "\n" +
+        "• Location / Size: " + (village || "Apia") + "\n" +
+        "• Inscription Name: " + inscName + "\n" +
+        "• Verse: " + inscVerse;
+
+      const enc = encodeURIComponent(msg);
+      if (mode === 'wa') {
+        window.location.href = "https://wa.me/" + PHONE + "?text=" + enc;
+      } else {
+        window.location.href = "sms:+" + PHONE + "?body=" + enc;
+      }
+    }
+  </script>
+</body>
+</html>
